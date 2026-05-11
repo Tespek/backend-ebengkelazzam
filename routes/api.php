@@ -3,6 +3,12 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\Api\Customer\AuthController as CustomerAuthController;
+use App\Http\Controllers\Api\Customer\CartController as CustomerCartController;
+use App\Http\Controllers\Api\Customer\OrderController as CustomerOrderController;
+use App\Http\Controllers\Api\Customer\BookingController as CustomerBookingController;
+use App\Http\Controllers\Api\MidtransController;
+
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -14,6 +20,30 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+// ============================================================
+// MIDTRANS WEBHOOK (public, no auth)
+// ============================================================
+Route::post('/midtrans/notification', [MidtransController::class, 'handleNotification']);
+
+// ============================================================
+// CUSTOMER ROUTES (mobile React Native)
+// ============================================================
+Route::prefix('customer')->group(function () {
+
+    // --- Auth ---
+    Route::post('/auth/register', [CustomerAuthController::class, 'register']);
+    Route::post('/auth/login', [CustomerAuthController::class, 'login']);
+
+    // --- Protected Routes ---
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::post('/auth/logout', [CustomerAuthController::class, 'logout']);
+        Route::get('/auth/profile', [CustomerAuthController::class, 'profile']);
+        Route::put('/auth/profile', [CustomerAuthController::class, 'updateProfile']);
+
+        // --- Orders ---
+        Route::post('/orders', [CustomerOrderController::class, 'store']);
+
+        // --- Bookings ---
+        Route::post('/bookings', [CustomerBookingController::class, 'store']);
+    });
 });

@@ -15,6 +15,8 @@ class Booking extends Model
         'status',
         'booking_fee',
         'total_biaya_service',
+        'midtrans_booking_id',
+        'midtrans_snap_token',
     ];
 
     public function customer()
