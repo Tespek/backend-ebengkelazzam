@@ -7,6 +7,7 @@ use App\Http\Controllers\Web\WebOrdersController;
 use App\Http\Controllers\Web\WebCustomerController;
 use App\Http\Controllers\Web\WebProdukController;
 use App\Http\Controllers\Web\WebKategoriController;
+use App\Http\Controllers\Web\WebJenisServiceController;
 use App\Http\Controllers\Web\WebLaporanController;
 
 /*
@@ -46,6 +47,12 @@ Route::get('/kategori',        [WebKategoriController::class, 'index'])->name('k
 Route::post('/kategori',       [WebKategoriController::class, 'store'])->name('kategori.store');
 Route::patch('/kategori/{id}', [WebKategoriController::class, 'update'])->name('kategori.update');
 Route::delete('/kategori/{id}',[WebKategoriController::class, 'destroy'])->name('kategori.destroy');
+
+// Jenis Service
+Route::get('/jenis-service',           [WebJenisServiceController::class, 'index'])->name('jenis-service.index');
+Route::post('/jenis-service',          [WebJenisServiceController::class, 'store'])->name('jenis-service.store');
+Route::patch('/jenis-service/{id}',    [WebJenisServiceController::class, 'update'])->name('jenis-service.update');
+Route::delete('/jenis-service/{id}',   [WebJenisServiceController::class, 'destroy'])->name('jenis-service.destroy');
 
 // Laporan
 Route::get('/laporan', [WebLaporanController::class, 'index'])->name('laporan.index');
