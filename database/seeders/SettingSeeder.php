@@ -12,14 +12,14 @@ class SettingSeeder extends Seeder
         setting::firstOrCreate(
             ['id' => 1],
             [
-                'nama_bengkel' => 'eBengkel Workshop',
-                'alamat'       => 'Jl. Raya Otomotif No. 99',
-                'kota'         => 'Bandung',
-                'provinsi'     => 'Jawa Barat',
-                'no_hp'        => '022-1234567',
+                'nama_bengkel' => 'E-Bengkel Azzam',
+                'alamat' => 'Blang Pulo depan masjid munawroh',
+                'kota' => 'Lhokseumawe',
+                'provinsi' => 'Aceh',
+                'no_hp' => '02276354768',
             ]
         );
 
-        $this->command->info('✅ Setting bengkel berhasil dibuat.');
+        $this->command->info('create Setting success!');
     }
 }
