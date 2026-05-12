@@ -168,5 +168,6 @@ class ProdukSeeder extends Seeder
         foreach ($produks as $produk) {
             produk::create($produk);
         }
+        $this->command->info('create success!');
     }
 }
