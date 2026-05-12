@@ -64,7 +64,7 @@
             {{-- Gambar --}}
             <div class="aspect-square bg-dark-700 flex items-center justify-center overflow-hidden">
                 @if($p->gambar)
-                    <img src="{{ asset('storage/'.$p->gambar) }}" alt="{{ $p->nama_produk }}"
+                    <img src="{{ Str::startsWith($p->gambar, 'http') ? $p->gambar : asset('storage/'.$p->gambar) }}" alt="{{ $p->nama_produk }}"
                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 @else
                     <svg class="w-12 h-12 text-white/10" fill="none" viewBox="0 0 24 24" stroke="currentColor">

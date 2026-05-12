@@ -35,7 +35,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 50,
                 'berat' => 1000,
                 'deskripsi' => 'Oli mesin Motul 3100 Gold 15W50 kemasan 1 Liter. Cocok untuk berbagai motor 4T.',
-                'gambar' => 'https://loremflickr.com/400/400/motorcycle,oil/all?lock=1',
+                'gambar' => 'produks/produk_1.jpg',
             ],
             [
                 'nama_produk' => 'Oli Gardan Yamalube 150ml',
@@ -44,7 +44,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 100,
                 'berat' => 150,
                 'deskripsi' => 'Oli gardan asli Yamalube untuk motor matic Yamaha. Menjaga keawetan transmisi.',
-                'gambar' => 'https://loremflickr.com/400/400/motorcycle,oil/all?lock=2',
+                'gambar' => 'produks/produk_2.jpg',
             ],
             [
                 'nama_produk' => 'Cairan Radiator Coolant Honda',
@@ -53,7 +53,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 40,
                 'berat' => 500,
                 'deskripsi' => 'Radiator coolant AHM untuk mendinginkan suhu mesin motor Honda.',
-                'gambar' => 'https://loremflickr.com/400/400/motorcycle,coolant/all?lock=3',
+                'gambar' => 'produks/produk_3.jpg',
             ],
             [
                 'nama_produk' => 'Ban Luar IRC 80/90-14 Tubeless',
@@ -62,7 +62,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 20,
                 'berat' => 2500,
                 'deskripsi' => 'Ban luar motor matic ring 14 tubeless berkualitas dari IRC.',
-                'gambar' => 'https://loremflickr.com/400/400/motorcycle,tire/all?lock=4',
+                'gambar' => 'produks/produk_4.jpg',
             ],
             [
                 'nama_produk' => 'Ban Dalam FDR Ring 14',
@@ -71,7 +71,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 50,
                 'berat' => 200,
                 'deskripsi' => 'Ban dalam FDR ukuran standar untuk velg ring 14.',
-                'gambar' => 'https://loremflickr.com/400/400/motorcycle,tire/all?lock=5',
+                'gambar' => 'produks/produk_5.jpg',
             ],
             [
                 'nama_produk' => 'Ban Luar Maxxis 90/90-14 Tubeless',
@@ -80,7 +80,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 15,
                 'berat' => 2600,
                 'deskripsi' => 'Ban Maxxis tubeless untuk traksi maksimal dan keawetan.',
-                'gambar' => 'https://loremflickr.com/400/400/motorcycle,tire/all?lock=6',
+                'gambar' => 'produks/produk_6.jpg',
             ],
             [
                 'nama_produk' => 'Busi NGK CR7E',
@@ -89,7 +89,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 100,
                 'berat' => 50,
                 'deskripsi' => 'Busi original NGK untuk performa pengapian yang maksimal.',
-                'gambar' => 'https://loremflickr.com/400/400/sparkplug,motorcycle/all?lock=7',
+                'gambar' => 'produks/produk_7.jpg',
             ],
             [
                 'nama_produk' => 'Kampas Rem Depan Honda Genuine',
@@ -98,7 +98,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 30,
                 'berat' => 150,
                 'deskripsi' => 'Kampas rem (Brake Pad) depan original AHM.',
-                'gambar' => 'https://loremflickr.com/400/400/brakepad,motorcycle/all?lock=8',
+                'gambar' => 'produks/produk_8.jpg',
             ],
             [
                 'nama_produk' => 'Kampas Rem Belakang Yamaha',
@@ -107,7 +107,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 40,
                 'berat' => 150,
                 'deskripsi' => 'Kampas rem tromol original Yamaha untuk pengereman presisi.',
-                'gambar' => 'https://loremflickr.com/400/400/brake,motorcycle/all?lock=9',
+                'gambar' => 'produks/produk_9.jpg',
             ],
             [
                 'nama_produk' => 'Aki Yuasa YTZ5S Kering',
@@ -116,7 +116,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 15,
                 'berat' => 1800,
                 'deskripsi' => 'Aki kering Yuasa YTZ5S. Tahan lama dan bebas perawatan.',
-                'gambar' => 'https://loremflickr.com/400/400/battery,motorcycle/all?lock=10',
+                'gambar' => 'produks/produk_10.jpg',
             ],
             [
                 'nama_produk' => 'Rantai Motor SSS 428H-104',
@@ -125,7 +125,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 20,
                 'berat' => 1500,
                 'deskripsi' => 'Rantai SSS Heavy Duty ukuran 428H untuk daya tahan tinggi.',
-                'gambar' => 'https://loremflickr.com/400/400/chain,motorcycle/all?lock=11',
+                'gambar' => 'produks/produk_11.jpg',
             ],
             [
                 'nama_produk' => 'Filter Udara Honda Beat FI',
@@ -134,7 +134,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 25,
                 'berat' => 100,
                 'deskripsi' => 'Filter udara original AHM untuk Honda Beat FI.',
-                'gambar' => 'https://loremflickr.com/400/400/filter,motorcycle/all?lock=12',
+                'gambar' => 'produks/produk_12.jpg',
             ],
             [
                 'nama_produk' => 'Lampu Depan LED Osram',
@@ -143,7 +143,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 40,
                 'berat' => 50,
                 'deskripsi' => 'Lampu LED Osram warna putih terang, hemat daya.',
-                'gambar' => 'https://loremflickr.com/400/400/headlight,motorcycle/all?lock=13',
+                'gambar' => 'produks/produk_13.jpg',
             ],
             [
                 'nama_produk' => 'Spion Tomok V2 Full CNC',
@@ -152,7 +152,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 15,
                 'berat' => 300,
                 'deskripsi' => 'Spion variasi model Tomok V2 berbahan CNC, tampilan elegan.',
-                'gambar' => 'https://loremflickr.com/400/400/mirror,motorcycle/all?lock=14',
+                'gambar' => 'produks/produk_14.jpg',
             ],
             [
                 'nama_produk' => 'Handgrip RCB Karet Universal',
@@ -161,7 +161,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 20,
                 'berat' => 150,
                 'deskripsi' => 'Handgrip Racing Boy empuk dan nyaman digunakan sehari-hari.',
-                'gambar' => 'https://loremflickr.com/400/400/handlebar,motorcycle/all?lock=15',
+                'gambar' => 'produks/produk_15.jpg',
             ]
         ];
 

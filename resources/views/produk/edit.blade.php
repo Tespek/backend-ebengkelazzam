@@ -82,7 +82,7 @@
                     <label class="block text-xs font-semibold text-white/50 uppercase tracking-widest mb-2">Gambar Baru (opsional)</label>
                     @if($produk->gambar)
                     <div class="mb-3">
-                        <img src="{{ asset('storage/'.$produk->gambar) }}" alt="Gambar saat ini"
+                        <img src="{{ Str::startsWith($produk->gambar, 'http') ? $produk->gambar : asset('storage/'.$produk->gambar) }}" alt="Gambar saat ini"
                              class="w-24 h-24 object-cover rounded-xl border border-white/10" />
                         <p class="text-xs text-white/30 mt-1">Gambar saat ini</p>
                     </div>
