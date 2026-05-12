@@ -7,6 +7,8 @@ use App\Http\Controllers\Api\Customer\AuthController as CustomerAuthController;
 use App\Http\Controllers\Api\Customer\CartController as CustomerCartController;
 use App\Http\Controllers\Api\Customer\OrderController as CustomerOrderController;
 use App\Http\Controllers\Api\Customer\BookingController as CustomerBookingController;
+use App\Http\Controllers\Api\Customer\ProductController as CustomerProductController;
+use App\Http\Controllers\Api\Customer\ServiceController as CustomerServiceController;
 use App\Http\Controllers\Api\MidtransController;
 
 /*
@@ -34,8 +36,17 @@ Route::prefix('customer')->group(function () {
     Route::post('/auth/register', [CustomerAuthController::class, 'register']);
     Route::post('/auth/login', [CustomerAuthController::class, 'login']);
 
+    // --- Public Product Catalog ---
+    Route::get('/products', [CustomerProductController::class, 'index']);
+    Route::get('/products/categories', [CustomerProductController::class, 'categories']);
+    Route::get('/products/{id}', [CustomerProductController::class, 'show']);
+
+    // --- Public Service Catalog ---
+    Route::get('/services', [CustomerServiceController::class, 'index']);
+    Route::get('/services/{id}', [CustomerServiceController::class, 'show']);
+
     // --- Protected Routes ---
-    Route::middleware('auth:sanctum')->group(function () {
+    Route::middleware('auth:customer')->group(function () {
         Route::post('/auth/logout', [CustomerAuthController::class, 'logout']);
         Route::get('/auth/profile', [CustomerAuthController::class, 'profile']);
         Route::put('/auth/profile', [CustomerAuthController::class, 'updateProfile']);
