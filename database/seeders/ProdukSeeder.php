@@ -35,7 +35,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 50,
                 'berat' => 1000,
                 'deskripsi' => 'Oli mesin Motul 3100 Gold 15W50 kemasan 1 Liter. Cocok untuk berbagai motor 4T.',
-                'gambar' => 'produks/produk_1.jpg',
+                'gambar' => 'produks/produk_1.png',
             ],
             [
                 'nama_produk' => 'Oli Gardan Yamalube 150ml',
@@ -44,7 +44,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 100,
                 'berat' => 150,
                 'deskripsi' => 'Oli gardan asli Yamalube untuk motor matic Yamaha. Menjaga keawetan transmisi.',
-                'gambar' => 'produks/produk_2.jpg',
+                'gambar' => 'produks/produk_2.png',
             ],
             [
                 'nama_produk' => 'Cairan Radiator Coolant Honda',
@@ -53,7 +53,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 40,
                 'berat' => 500,
                 'deskripsi' => 'Radiator coolant AHM untuk mendinginkan suhu mesin motor Honda.',
-                'gambar' => 'produks/produk_3.jpg',
+                'gambar' => 'produks/produk_3.png',
             ],
             [
                 'nama_produk' => 'Ban Luar IRC 80/90-14 Tubeless',
@@ -62,7 +62,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 20,
                 'berat' => 2500,
                 'deskripsi' => 'Ban luar motor matic ring 14 tubeless berkualitas dari IRC.',
-                'gambar' => 'produks/produk_4.jpg',
+                'gambar' => 'produks/produk_4.png',
             ],
             [
                 'nama_produk' => 'Ban Dalam FDR Ring 14',
@@ -71,7 +71,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 50,
                 'berat' => 200,
                 'deskripsi' => 'Ban dalam FDR ukuran standar untuk velg ring 14.',
-                'gambar' => 'produks/produk_5.jpg',
+                'gambar' => 'produks/produk_5.png',
             ],
             [
                 'nama_produk' => 'Ban Luar Maxxis 90/90-14 Tubeless',
@@ -80,7 +80,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 15,
                 'berat' => 2600,
                 'deskripsi' => 'Ban Maxxis tubeless untuk traksi maksimal dan keawetan.',
-                'gambar' => 'produks/produk_6.jpg',
+                'gambar' => 'produks/produk_6.png',
             ],
             [
                 'nama_produk' => 'Busi NGK CR7E',
@@ -89,7 +89,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 100,
                 'berat' => 50,
                 'deskripsi' => 'Busi original NGK untuk performa pengapian yang maksimal.',
-                'gambar' => 'produks/produk_7.jpg',
+                'gambar' => 'produks/produk_7.png',
             ],
             [
                 'nama_produk' => 'Kampas Rem Depan Honda Genuine',
@@ -98,7 +98,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 30,
                 'berat' => 150,
                 'deskripsi' => 'Kampas rem (Brake Pad) depan original AHM.',
-                'gambar' => 'produks/produk_8.jpg',
+                'gambar' => 'produks/produk_8.png',
             ],
             [
                 'nama_produk' => 'Kampas Rem Belakang Yamaha',
@@ -107,7 +107,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 40,
                 'berat' => 150,
                 'deskripsi' => 'Kampas rem tromol original Yamaha untuk pengereman presisi.',
-                'gambar' => 'produks/produk_9.jpg',
+                'gambar' => 'produks/produk_9.png',
             ],
             [
                 'nama_produk' => 'Aki Yuasa YTZ5S Kering',
@@ -116,7 +116,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 15,
                 'berat' => 1800,
                 'deskripsi' => 'Aki kering Yuasa YTZ5S. Tahan lama dan bebas perawatan.',
-                'gambar' => 'produks/produk_10.jpg',
+                'gambar' => 'produks/produk_10.png',
             ],
             [
                 'nama_produk' => 'Rantai Motor SSS 428H-104',
@@ -125,7 +125,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 20,
                 'berat' => 1500,
                 'deskripsi' => 'Rantai SSS Heavy Duty ukuran 428H untuk daya tahan tinggi.',
-                'gambar' => 'produks/produk_11.jpg',
+                'gambar' => 'produks/produk_11.png',
             ],
             [
                 'nama_produk' => 'Filter Udara Honda Beat FI',
@@ -134,7 +134,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 25,
                 'berat' => 100,
                 'deskripsi' => 'Filter udara original AHM untuk Honda Beat FI.',
-                'gambar' => 'produks/produk_12.jpg',
+                'gambar' => 'produks/produk_12.png',
             ],
             [
                 'nama_produk' => 'Lampu Depan LED Osram',
@@ -143,7 +143,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 40,
                 'berat' => 50,
                 'deskripsi' => 'Lampu LED Osram warna putih terang, hemat daya.',
-                'gambar' => 'produks/produk_13.jpg',
+                'gambar' => 'produks/produk_13.png',
             ],
             [
                 'nama_produk' => 'Spion Tomok V2 Full CNC',
@@ -152,7 +152,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 15,
                 'berat' => 300,
                 'deskripsi' => 'Spion variasi model Tomok V2 berbahan CNC, tampilan elegan.',
-                'gambar' => 'produks/produk_14.jpg',
+                'gambar' => 'produks/produk_14.png',
             ],
             [
                 'nama_produk' => 'Handgrip RCB Karet Universal',
@@ -161,7 +161,7 @@ class ProdukSeeder extends Seeder
                 'stok' => 20,
                 'berat' => 150,
                 'deskripsi' => 'Handgrip Racing Boy empuk dan nyaman digunakan sehari-hari.',
-                'gambar' => 'produks/produk_15.jpg',
+                'gambar' => 'produks/produk_15.png',
             ]
         ];
 
