@@ -51,6 +51,12 @@ Route::prefix('customer')->group(function () {
         Route::get('/auth/profile', [CustomerAuthController::class, 'profile']);
         Route::put('/auth/profile', [CustomerAuthController::class, 'updateProfile']);
 
+        // --- Cart ---
+        Route::get('/cart', [CustomerCartController::class, 'index']);
+        Route::post('/cart', [CustomerCartController::class, 'store']);
+        Route::put('/cart/{itemId}', [CustomerCartController::class, 'update']);
+        Route::delete('/cart/{itemId}', [CustomerCartController::class, 'destroy']);
+
         // --- Orders ---
         Route::post('/orders', [CustomerOrderController::class, 'store']);
 
