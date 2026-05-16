@@ -32,6 +32,7 @@ class OrderController extends Controller
             'alamat_pengiriman' => 'required|string',
             'kota' => 'required|string',
             'provinsi' => 'required|string',
+            'ongkir' => 'nullable|numeric|min:0',
         ]);
 
         $customer = $request->user();
@@ -76,12 +77,15 @@ class OrderController extends Controller
                 $product->decrement('stok', $item['qty']);
             }
 
+            $ongkir = $request->ongkir ?? 0;
+            $grandTotal = $totalHarga + $ongkir;
+
             $midtransOrderId = 'ORDER-' . time() . '-' . $customer->id;
 
             $order = orders::create([
                 'customer_id' => $customer->id,
-                'total_harga' => $totalHarga,
-                'ongkir' => 0,
+                'total_harga' => $grandTotal, // Menyimpan total termasuk ongkir
+                'ongkir' => $ongkir,
                 'alamat_pengiriman' => $request->alamat_pengiriman,
                 'kota' => $request->kota,
                 'provinsi' => $request->provinsi,
@@ -101,9 +105,19 @@ class OrderController extends Controller
                 'phone' => $customer->no_hp ?? '',
             ];
 
+            // Tambahkan ongkir sebagai item di Midtrans jika ada
+            if ($ongkir > 0) {
+                $itemDetails[] = [
+                    'id' => 'SHIPPING',
+                    'price' => (int) $ongkir,
+                    'quantity' => 1,
+                    'name' => 'Ongkos Kirim',
+                ];
+            }
+
             $snapToken = $this->midtransService->createSnapToken(
                 $midtransOrderId,
-                (int) $totalHarga,
+                (int) $grandTotal,
                 $customerDetails,
                 $itemDetails
             );

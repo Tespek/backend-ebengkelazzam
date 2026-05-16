@@ -13,7 +13,7 @@ class SettingSeeder extends Seeder
             ['id' => 1],
             [
                 'nama_bengkel' => 'E-Bengkel Azzam',
-                'alamat' => 'Blang Pulo depan masjid munawroh',
+                'alamat' => 'Blang Pulo, Kec. Muara Satu, Kota Lhokseumawe, Aceh',
                 'kota' => 'Lhokseumawe',
                 'provinsi' => 'Aceh',
                 'no_hp' => '02276354768',

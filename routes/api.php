@@ -58,6 +58,7 @@ Route::prefix('customer')->group(function () {
         Route::delete('/cart/{itemId}', [CustomerCartController::class, 'destroy']);
 
         // --- Orders ---
+        Route::post('/shipping-cost', [\App\Http\Controllers\Api\Customer\ShippingController::class, 'calculateCost']);
         Route::post('/orders', [CustomerOrderController::class, 'store']);
 
         // --- Bookings ---
