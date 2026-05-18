@@ -8,6 +8,7 @@ use App\Http\Controllers\Web\WebCustomerController;
 use App\Http\Controllers\Web\WebProdukController;
 use App\Http\Controllers\Web\WebKategoriController;
 use App\Http\Controllers\Web\WebJenisServiceController;
+use App\Http\Controllers\Web\WebShippingController;
 use App\Http\Controllers\Web\WebLaporanController;
 
 /*
@@ -16,8 +17,13 @@ use App\Http\Controllers\Web\WebLaporanController;
 |--------------------------------------------------------------------------
 */
 
+// Root — redirect ke login Filament
+Route::get('/', function () {
+    return redirect()->route('filament.admin.auth.login');
+});
+
 // Dashboard
-Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
 // Service Orders (Booking)
 Route::get('/service-orders',         [ServiceOrderController::class, 'index'])->name('service-orders.index');
@@ -27,8 +33,11 @@ Route::get('/service-orders/{id}',    [ServiceOrderController::class, 'show'])->
 Route::patch('/service-orders/{id}',  [ServiceOrderController::class, 'update'])->name('service-orders.update');
 
 // Orders (Produk)
-Route::get('/orders',      [WebOrdersController::class, 'index'])->name('orders.index');
-Route::get('/orders/{id}', [WebOrdersController::class, 'show'])->name('orders.show');
+Route::get('/orders',                    [WebOrdersController::class, 'index'])->name('orders.index');
+Route::get('/orders/{id}',               [WebOrdersController::class, 'show'])->name('orders.show');
+Route::patch('/orders/{id}/status',      [WebOrdersController::class, 'updateStatus'])->name('orders.updateStatus');
+Route::post('/orders/{id}/resi',         [WebOrdersController::class, 'inputResi'])->name('orders.inputResi');
+Route::post('/orders/{id}/tracking',     [WebOrdersController::class, 'addTracking'])->name('orders.addTracking');
 
 // Customers
 Route::get('/customers',      [WebCustomerController::class, 'index'])->name('customers.index');
@@ -53,6 +62,11 @@ Route::get('/jenis-service',           [WebJenisServiceController::class, 'index
 Route::post('/jenis-service',          [WebJenisServiceController::class, 'store'])->name('jenis-service.store');
 Route::patch('/jenis-service/{id}',    [WebJenisServiceController::class, 'update'])->name('jenis-service.update');
 Route::delete('/jenis-service/{id}',   [WebJenisServiceController::class, 'destroy'])->name('jenis-service.destroy');
+
+// Pengiriman
+Route::get('/shipping',            [WebShippingController::class, 'index'])->name('shipping.index');
+Route::get('/shipping/calculator', [WebShippingController::class, 'calculator'])->name('shipping.calculator');
+Route::post('/shipping/calculator',[WebShippingController::class, 'calculator'])->name('shipping.calculate');
 
 // Laporan
 Route::get('/laporan', [WebLaporanController::class, 'index'])->name('laporan.index');

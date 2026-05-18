@@ -39,4 +39,14 @@ class orders extends Model
     {
         return $this->hasMany(order_items::class, 'order_id');
     }
+
+    public function shipping()
+    {
+        return $this->hasOne(shippings::class, 'order_id');
+    }
+
+    public function tracking()
+    {
+        return $this->hasOne(trackings::class, 'order_id');
+    }
 }

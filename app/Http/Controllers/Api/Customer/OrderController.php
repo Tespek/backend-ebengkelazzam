@@ -20,8 +20,119 @@ class OrderController extends Controller
     }
 
     /**
-     * Create order from cart items.
-     * Expects: { items: [{ produk_id, qty }], alamat_pengiriman, kota, provinsi }
+     * GET /api/customer/orders
+     * Daftar semua order milik customer yang login
+     */
+    public function index(Request $request)
+    {
+        $customer = $request->user();
+
+        $orderList = orders::with(['orderItems.produk', 'payment', 'tracking'])
+            ->where('customer_id', $customer->id)
+            ->latest()
+            ->get()
+            ->map(function ($order) {
+                return [
+                    'id'                 => $order->id,
+                    'midtrans_order_id'  => $order->midtrans_order_id,
+                    'status'             => $order->status,
+                    'total_harga'        => $order->total_harga,
+                    'ongkir'             => $order->ongkir,
+                    'kurir'              => $order->kurir,
+                    'service'            => $order->service,
+                    'kota'               => $order->kota,
+                    'provinsi'           => $order->provinsi,
+                    'payment_status'     => $order->payment?->transaction_status ?? 'pending',
+                    'no_resi'            => $order->tracking?->no_resi,
+                    'tracking_status'    => $order->tracking?->status_terakhir,
+                    'jumlah_item'        => $order->orderItems->count(),
+                    'created_at'         => $order->created_at->format('Y-m-d H:i:s'),
+                ];
+            });
+
+        return response()->json([
+            'success' => true,
+            'data'    => $orderList,
+        ]);
+    }
+
+    /**
+     * GET /api/customer/orders/{id}
+     * Detail satu order milik customer yang login
+     */
+    public function show(Request $request, $id)
+    {
+        $customer = $request->user();
+
+        $order = orders::with([
+            'orderItems.produk',
+            'payment',
+            'tracking.trackingDetails',
+        ])->where('customer_id', $customer->id)->find($id);
+
+        if (!$order) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Order tidak ditemukan.',
+            ], 404);
+        }
+
+        $items = $order->orderItems->map(function ($item) {
+            return [
+                'produk_id'   => $item->produk_id,
+                'nama_produk' => $item->produk->nama_produk ?? '-',
+                'gambar_url'  => $item->produk?->gambar ? asset('storage/' . $item->produk->gambar) : null,
+                'qty'         => $item->qty,
+                'harga'       => $item->harga,
+                'subtotal'    => $item->subtotal,
+            ];
+        });
+
+        $tracking = null;
+        if ($order->tracking) {
+            $tracking = [
+                'courier'         => $order->tracking->courier,
+                'no_resi'         => $order->tracking->no_resi,
+                'status_terakhir' => $order->tracking->status_terakhir,
+                'last_update'     => $order->tracking->last_update?->format('Y-m-d H:i:s'),
+                'history'         => $order->tracking->trackingDetails->map(fn($d) => [
+                    'tanggal'   => $d->tanggal->format('Y-m-d H:i:s'),
+                    'deskripsi' => $d->deskripsi,
+                    'lokasi'    => $d->lokasi,
+                ]),
+            ];
+        }
+
+        return response()->json([
+            'success' => true,
+            'data'    => [
+                'id'                 => $order->id,
+                'midtrans_order_id'  => $order->midtrans_order_id,
+                'snap_token'         => $order->midtrans_snap_token,
+                'status'             => $order->status,
+                'total_harga'        => $order->total_harga,
+                'ongkir'             => $order->ongkir,
+                'kurir'              => $order->kurir,
+                'service'            => $order->service,
+                'alamat_pengiriman'  => $order->alamat_pengiriman,
+                'kota'               => $order->kota,
+                'provinsi'           => $order->provinsi,
+                'payment'            => $order->payment ? [
+                    'status'       => $order->payment->transaction_status,
+                    'payment_type' => $order->payment->payment_type,
+                    'gross_amount' => $order->payment->gross_amount,
+                    'payment_time' => $order->payment->payment_time?->format('Y-m-d H:i:s'),
+                ] : null,
+                'items'    => $items,
+                'tracking' => $tracking,
+                'created_at' => $order->created_at->format('Y-m-d H:i:s'),
+            ],
+        ]);
+    }
+
+    /**
+     * POST /api/customer/orders
+     * Buat order baru dari item yang dikirim
      */
     public function store(Request $request)
     {

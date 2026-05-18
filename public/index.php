@@ -5,6 +5,9 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
+// Naikkan execution time untuk project dengan Filament yang besar
+ini_set('max_execution_time', 120);
+
 /*
 |--------------------------------------------------------------------------
 | Check If The Application Is Under Maintenance

@@ -59,9 +59,13 @@ Route::prefix('customer')->group(function () {
 
         // --- Orders ---
         Route::post('/shipping-cost', [\App\Http\Controllers\Api\Customer\ShippingController::class, 'calculateCost']);
+        Route::get('/orders', [CustomerOrderController::class, 'index']);
         Route::post('/orders', [CustomerOrderController::class, 'store']);
+        Route::get('/orders/{id}', [CustomerOrderController::class, 'show']);
 
         // --- Bookings ---
+        Route::get('/bookings', [CustomerBookingController::class, 'index']);
         Route::post('/bookings', [CustomerBookingController::class, 'store']);
+        Route::get('/bookings/{id}', [CustomerBookingController::class, 'show']);
     });
 });

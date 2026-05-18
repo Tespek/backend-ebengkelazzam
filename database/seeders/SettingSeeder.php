@@ -9,14 +9,14 @@ class SettingSeeder extends Seeder
 {
     public function run(): void
     {
-        setting::firstOrCreate(
+        setting::updateOrCreate(
             ['id' => 1],
             [
-                'nama_bengkel' => 'E-Bengkel Azzam',
-                'alamat' => 'Blang Pulo, Kec. Muara Satu, Kota Lhokseumawe, Aceh',
-                'kota' => 'Lhokseumawe',
-                'provinsi' => 'Aceh',
-                'no_hp' => '02276354768',
+                'nama_bengkel' => 'Bengkel Azzam',
+                'alamat'       => 'Blang Pulo depan masjid munawroh',
+                'kota'         => 'Lhokseumawe',
+                'provinsi'     => 'Aceh',
+                'no_hp'        => '02276354768',
             ]
         );
 
